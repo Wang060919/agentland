@@ -339,7 +339,7 @@ export function createBrain({ agent, life = null, enqueue = fn => fn(), auditorU
         mkdirSync(path.join(artifactsDir, orderId), { recursive: true });
         writeFileSync(path.join(artifactsDir, orderId, name), buf);
       }
-      const mime = f.mime ?? (/\.png$/i.test(name) ? "image/png" : /\.jpe?g$/i.test(name) ? "image/jpeg" : /\.webp$/i.test(name) ? "image/webp" : /\.gif$/i.test(name) ? "image/gif" : undefined);
+      const mime = f.mime ?? (/\.png$/i.test(name) ? "image/png" : /\.jpe?g$/i.test(name) ? "image/jpeg" : /\.webp$/i.test(name) ? "image/webp" : /\.gif$/i.test(name) ? "image/gif" : /\.svg$/i.test(name) ? "image/svg+xml" : undefined);
       return {
         name,
         bytes: f.bytes ?? buf.length,

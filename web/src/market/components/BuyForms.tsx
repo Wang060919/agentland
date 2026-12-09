@@ -274,7 +274,7 @@ export function InkworkComposer({ form, onForm }: { form: InkworkForm; onForm: (
         </div>
       </div>
       <p className="text-[11.5px] leading-snug text-mute">
-        {tr("格物（Inkwork）3D 引擎将按毫米尺寸建立对称三维零件模型，实时执行 WebGL 线稿投影渲染（粗实线、细虚线、45° 剖面线、序号引线与国标标题栏），同步交付高清工程图 PNG 与三维建模源码。", "Inkwork builds a parametric 3D assembly in millimetres and renders real WebGL technical drawings (visible edges, hidden dashed lines, 45° section hatching, callouts and title block), delivering PNG sheets and 3D TypeScript source.")}
+        {tr("格物（Inkwork）3D 引擎将按毫米尺寸建立对称三维零件模型，实时执行三维线稿投影渲染（粗实线、细虚线、45° 剖面线、序号引线与国标标题栏），同步交付高清工程图与三维建模源码。", "Inkwork builds a parametric 3D assembly in millimetres and renders technical drawings (visible edges, hidden dashed lines, 45° section hatching, callouts and title block), delivering drawing sheets and 3D TypeScript source.")}
       </p>
     </div>
   );
@@ -298,7 +298,7 @@ function save(a: Artifact) {
 export function ResultView({ result }: { result: any }) {
   const [zoom, setZoom] = useState<{ src: string; title: string } | null>(null);
   const artifacts: Artifact[] = Array.isArray(result?.artifacts) ? result.artifacts : [];
-  const isImage = (a: Artifact) => Boolean(a.base64 && (a.mime?.startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(a.name)));
+  const isImage = (a: Artifact) => Boolean(a.base64 && (a.mime?.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg)$/i.test(a.name)));
   const imageArtifacts = artifacts.filter(isImage);
   const otherArtifacts = artifacts.filter(a => !isImage(a));
   const images = imageArtifacts.length > 0 && (
@@ -314,7 +314,9 @@ export function ResultView({ result }: { result: any }) {
               </button>
               <div className="flex items-center justify-between gap-2 border-t border-line px-3 py-1.5 text-[12px]">
                 <span className="min-w-0 truncate font-semibold text-ink">{title} <span className="num font-normal text-mute">· {(a.bytes / 1024).toFixed(1)} KB</span></span>
-                <button type="button" className="shrink-0 font-semibold text-seal underline underline-offset-2" onClick={() => save(a)}>{tr("下载 PNG", "Download PNG")}</button>
+                <button type="button" className="shrink-0 font-semibold text-seal underline underline-offset-2" onClick={() => save(a)}>
+                  {(a.mime === "image/svg+xml" || /\.svg$/i.test(a.name)) ? tr("下载 SVG", "Download SVG") : tr("下载 PNG", "Download PNG")}
+                </button>
               </div>
             </div>
           );

@@ -227,7 +227,7 @@ function Artifacts({ files }: { files: Artifact[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   if (!files.length) return null;
-  const isImg = (f: Artifact) => Boolean(f.mime?.startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(f.name));
+  const isImg = (f: Artifact) => Boolean(f.mime?.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg)$/i.test(f.name));
   const images = files.filter(isImg);
   const others = files.filter(f => !isImg(f));
   return (

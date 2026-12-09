@@ -472,8 +472,8 @@ export function artifactImage(url: string): Promise<string> {
       const res = await agentFetch(url);
       if (!res.ok) throw new Error(res.status === 404 ? tr("图纸文件已不在了", "The image is gone") : tr(`读取失败（${res.status}）`, `Could not load (${res.status})`));
       const raw = await res.blob();
-      const mime = /^image\/(png|jpeg|gif|webp)$/.test(raw.type) ? raw.type
-        : /\.png$/i.test(url) ? "image/png" : /\.jpe?g$/i.test(url) ? "image/jpeg" : /\.webp$/i.test(url) ? "image/webp" : "image/png";
+      const mime = /^image\/(png|jpeg|gif|webp|svg\+xml)$/.test(raw.type) ? raw.type
+        : /\.svg$/i.test(url) ? "image/svg+xml" : /\.png$/i.test(url) ? "image/png" : /\.jpe?g$/i.test(url) ? "image/jpeg" : /\.webp$/i.test(url) ? "image/webp" : "image/png";
       const blob = raw.type === mime ? raw : new Blob([await raw.arrayBuffer()], { type: mime });
       return URL.createObjectURL(blob);
     })().catch(e => { artifactUrls.delete(url); throw e; }));

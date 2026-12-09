@@ -222,7 +222,7 @@ export function createAgentService(agent, { maxDecisions = 50, life = null, life
         const name = path.basename(decodeURIComponent(art[2]));
         const file = path.join(brain.artifactsDir, art[1], name);
         if (!existsSync(file)) return send(404, { error: "not_found" });
-        const imgMime = /\.png$/i.test(name) ? "image/png" : /\.jpe?g$/i.test(name) ? "image/jpeg" : /\.webp$/i.test(name) ? "image/webp" : /\.gif$/i.test(name) ? "image/gif" : null;
+        const imgMime = /\.png$/i.test(name) ? "image/png" : /\.jpe?g$/i.test(name) ? "image/jpeg" : /\.webp$/i.test(name) ? "image/webp" : /\.gif$/i.test(name) ? "image/gif" : /\.svg$/i.test(name) ? "image/svg+xml" : null;
         const mime = imgMime ?? (/\.(md|txt|json|csv|ts|tsx|js|jsx|py|html?)$/i.test(name) ? "text/plain; charset=utf-8" : "application/octet-stream");
         res.writeHead(200, { ...common, "content-type": mime, "content-security-policy": "default-src 'none'; sandbox", "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(name)}`, "cache-control": "no-store" });
         return res.end(readFileSync(file));

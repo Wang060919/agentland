@@ -1,3 +1,4 @@
+import { sha256Hex } from "../ledger/crypto.mjs";
 import { createInkworkProvider } from "./inkwork.mjs";
 
 // Provider handlers the gateway calls after an order is paid.
@@ -114,6 +115,46 @@ export function createProviders(env = {}) {
       if (!res.ok) throw new Error(`WordLink → HTTP ${res.status}`);
       const data = await res.json();
       return { result: { text: data.choices?.[0]?.message?.content ?? "" }, unitsUsed: 1 };
+    },
+
+    "wordlink-license": async (_input, { orderId = null, listing = null } = {}) => {
+      const fingerprint = String(listing?.fingerprint ?? sha256Hex("wordlink-1.5b-weights-v1")).toLowerCase();
+      const licenseId = `WL-LIC-${orderId ?? Date.now()}`;
+      const manifest = {
+        licenseId,
+        model: "WordLink-Edge 1.5B",
+        format: "safetensors",
+        fingerprint,
+        bundleUrl: env.WORDLINK_LICENSE_URL || "https://alipay.orionsheep.com/gateway/listings/wordlink-weights-license",
+        issuedAt: new Date().toISOString(),
+        verifyCommand: `sha256sum wordlink-1.5b-edge.safetensors  # expected: ${fingerprint}`,
+      };
+      const textJson = `${JSON.stringify(manifest, null, 2)}\n`;
+      return {
+        result: {
+          licenseId,
+          model: manifest.model,
+          format: manifest.format,
+          fingerprint,
+          stub: !env.WORDLINK_LICENSE_URL,
+          text: [
+            `## WordLink-Edge 1.5B Weights License (\`${licenseId}\`)`,
+            "",
+            `- **能力指纹 SHA-256**：\`${fingerprint}\``,
+            `- **授权范围**：个人研发与评审测试商用授权，支持离线推理部署与哈希核验。`,
+            `- **核验命令**：\`${manifest.verifyCommand}\``,
+          ].join("\n"),
+          artifacts: [
+            {
+              name: `wordlink-1.5b-license-${orderId ?? "demo"}.json`,
+              mime: "application/json",
+              bytes: Buffer.byteLength(textJson, "utf8"),
+              text: textJson,
+            },
+          ],
+        },
+        unitsUsed: 1,
+      };
     },
 
     // Demo-only impostor: claims WordLink's fingerprint but answers like a much smaller model.

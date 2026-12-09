@@ -17,6 +17,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlin
 import net from "node:net";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
+import { renderInkworkSvgViews } from "./inkwork-svg.mjs";
 
 const CHROME_CANDIDATES = [
   process.env.GEWU_BROWSER,
@@ -28,12 +29,15 @@ const CHROME_CANDIDATES = [
   "/usr/bin/chromium-browser",
 ].filter(Boolean);
 
-const INKWORK_REPO_CANDIDATES = () => [
-  process.env.INKWORK_ROOT,
-  path.join(homedir(), "Desktop", "gewu-机械制图"),
-  path.join(homedir(), "inkwork-mechanical-drawing"),
-  path.join(homedir(), "Desktop", "inkwork-mechanical-drawing"),
-].filter(Boolean);
+const INKWORK_REPO_CANDIDATES = (env = {}) => {
+  if ("INKWORK_ROOT" in env) return [env.INKWORK_ROOT].filter(Boolean);
+  return [
+    process.env.INKWORK_ROOT,
+    path.join(homedir(), "Desktop", "gewu-机械制图"),
+    path.join(homedir(), "inkwork-mechanical-drawing"),
+    path.join(homedir(), "Desktop", "inkwork-mechanical-drawing"),
+  ].filter(Boolean);
+};
 
 const SKIP_COPY = new Set(["node_modules", "dist", ".git", ".DS_Store", "tsconfig.app.tsbuildinfo"]);
 
@@ -95,6 +99,23 @@ const BUILTIN_MATCHERS = [
         { index: 7, name: "弹性套", en: "Rubber Sleeves", role: "缓冲吸振", material: "耐油橡胶" },
       ],
     },
+    spec: {
+      name: "弹性柱销联轴器",
+      en: "Pin Coupling",
+      drawingNo: "GW-CP-00",
+      scale: "1 : 2",
+      spinAxis: "x",
+      principle: "两个半联轴器分别装在主动轴和从动轴上，用一圈带橡胶弹性套的柱销相连传递转矩；弹性套缓冲吸振并补偿微量轴线偏移。",
+      parts: [
+        { id: "driving-half", name: "主动半联轴器", en: "Driving Half", role: "带柱销主动盘", material: "HT200 灰铸铁", explode: [0, 0, 0], stage: [1, 1], primitives: [{ kind: "tube", axis: "x", h0: -48, h1: -6, rOuter: 86, rInner: 24 }] },
+        { id: "input-shaft", name: "主动轴", en: "Input Shaft", role: "输入转矩", material: "45 钢", explode: [-130, 0, 0], stage: [0.3, 0.7], spin: true, primitives: [{ kind: "cyl", axis: "x", c: [-75, 0, 0], r: 22, len: 135 }] },
+        { id: "key-in", name: "平键", en: "Keys", role: "周向定位", material: "45 钢（A 型键）", explode: [-90, 48, 0], stage: [0.1, 0.4], primitives: [{ kind: "box", c: [-28, 22, 0], s: [34, 8, 8] }] },
+        { id: "driven-half", name: "从动半联轴器", en: "Driven Half", role: "受载从动盘", material: "HT200 灰铸铁", explode: [110, 0, 0], stage: [0.5, 0.9], primitives: [{ kind: "tube", axis: "x", h0: 6, h1: 48, rOuter: 86, rInner: 24 }] },
+        { id: "pins", name: "柱销", en: "Pins", role: "剪切传力 · 6 根", material: "45 钢", explode: [55, 0, 0], stage: [0.2, 0.55], primitives: [{ kind: "ring_cyl", axis: "x", c: [0, 0, 0], ringR: 58, count: 6, partR: 7, len: 74 }] },
+        { id: "sleeves", name: "弹性套", en: "Rubber Sleeves", role: "缓冲吸振", material: "耐油橡胶", explode: [28, 0, 0], stage: [0.35, 0.7], primitives: [{ kind: "ring_cyl", axis: "x", c: [18, 0, 0], ringR: 58, count: 6, partR: 11, len: 32 }] },
+        { id: "output-shaft", name: "从动轴", en: "Output Shaft", role: "输出转矩", material: "45 钢", explode: [185, 0, 0], stage: [0.15, 0.5], spin: true, primitives: [{ kind: "cyl", axis: "x", c: [75, 0, 0], r: 22, len: 135 }] },
+      ],
+    },
   },
   {
     id: "macbook",
@@ -113,6 +134,22 @@ const BUILTIN_MATCHERS = [
         { index: 4, name: "双离心散热模组", en: "Dual Blowers & Heatpipe", role: "导热排风", material: "纯铜热管 + 液晶聚合物叶轮" },
         { index: 5, name: "显示屏总成", en: "Display Assembly", role: "Mini-LED 显示与转轴", material: "铝合金上盖 + 光学叠层" },
         { index: 6, name: "铝合金底盖", en: "Bottom Case", role: "底部封闭与进出风槽", material: "阳极氧化铝合金" },
+      ],
+    },
+    spec: {
+      name: "MacBook Pro 14\" 分层装配体",
+      en: "MacBook Pro 14\" Unibody Stack",
+      drawingNo: "GW-MB-00",
+      scale: "1 : 2",
+      spinAxis: "y",
+      principle: "CNC 一体成型铝合金机身内按热区与电池区分层排布主板、双离心散热风扇、热管、扬声器与六芯电池组，背光键盘与视网膜屏幕转轴闭合。",
+      parts: [
+        { id: "unibody", name: "一体成型下壳", en: "Unibody Enclosure", role: "承力结构主腔", material: "6000 系再生铝合金", explode: [0, 0, 0], stage: [1, 1], primitives: [{ kind: "box", c: [0, 0, 0], s: [312, 12, 220] }] },
+        { id: "battery", name: "六芯锂电池组", en: "Battery Cells", role: "储能供电", material: "锂离子软包电芯", explode: [0, -45, 35], stage: [0.45, 0.85], primitives: [{ kind: "box", c: [0, -2, 52], s: [215, 7, 78] }] },
+        { id: "logic-board", name: "主逻辑板与 SoC", en: "Logic Board", role: "计算核心", material: "高密度多层 PCB", explode: [0, -55, -20], stage: [0.35, 0.75], primitives: [{ kind: "box", c: [0, 1, -46], s: [200, 6, 68] }] },
+        { id: "cooling", name: "双离心散热模组", en: "Dual Blowers & Heatpipe", role: "导热排风", material: "纯铜热管 + LCP", explode: [0, -85, -35], stage: [0.25, 0.65], primitives: [{ kind: "tube", axis: "y", h0: -3, h1: 5, rOuter: 26, rInner: 10, p: [-72, 0, -52] }, { kind: "tube", axis: "y", h0: -3, h1: 5, rOuter: 26, rInner: 10, p: [72, 0, -52] }, { kind: "rod", a: [-72, 2, -52], b: [72, 2, -52], r: 4 }] },
+        { id: "display", name: "显示屏总成", en: "Display Assembly", role: "Mini-LED 显示与转轴", material: "铝合金上盖 + 光学叠层", explode: [0, 130, -30], stage: [0.1, 0.5], primitives: [{ kind: "box", c: [0, 11, 0], s: [312, 5, 220] }] },
+        { id: "bottom-case", name: "铝合金底盖", en: "Bottom Case", role: "底部封闭与进出风槽", material: "阳极氧化铝合金", explode: [0, -145, 0], stage: [0.05, 0.35], primitives: [{ kind: "box", c: [0, -9, 0], s: [310, 4, 218] }] },
       ],
     },
   },
@@ -607,11 +644,13 @@ export const ${camel}: MachineDef = level({
     drawingNo,
     scale,
     principle,
+    spinAxis,
     bounds,
     unit,
     parts: parts.map(({ index, id, name: n, en: e, role, material, description, explode, stage }) => ({
       index, id, name: n, en: e, role, material, description, explode, stage,
     })),
+    geometryParts: parts,
     dataTs,
     indexTsx,
   };
@@ -638,16 +677,17 @@ export function formatEngineeringReport(meta, view, theme) {
   ].join("\n");
 }
 
-/** Manage the local Inkwork Vite studio + headless Chromium renderer. */
-function createInkworkStudio({ stateDir }) {
+/** Manage the local Inkwork Vite studio + headless Chromium renderer, with built-in CAD SVG fallback. */
+function createInkworkStudio({ stateDir, env = {} }) {
   const studioDir = path.join(stateDir, "studio");
   const registered = []; // [{ machineId, camel }]
+  const compiledCache = new Map();
   let viteProc = null;
   let baseUrl = null;
   let bootPromise = null;
 
   function findSourceRepo() {
-    for (const candidate of INKWORK_REPO_CANDIDATES()) {
+    for (const candidate of INKWORK_REPO_CANDIDATES(env)) {
       if (candidate && existsSync(path.join(candidate, "src/scene/ink.ts")) && existsSync(path.join(candidate, "package.json"))) {
         return candidate;
       }
@@ -656,12 +696,15 @@ function createInkworkStudio({ stateDir }) {
   }
 
   function findNodeModules() {
-    for (const candidate of INKWORK_REPO_CANDIDATES()) {
+    for (const candidate of INKWORK_REPO_CANDIDATES(env)) {
       const nm = candidate && path.join(candidate, "node_modules");
       if (nm && existsSync(path.join(nm, "vite/bin/vite.js")) && existsSync(path.join(nm, "three"))) return nm;
     }
     return null;
   }
+
+  const hasExternalStudio = () => Boolean(findSourceRepo() && findNodeModules() && CHROME_CANDIDATES.find(p => existsSync(p)));
+  const mode = () => (hasExternalStudio() ? "webgl-studio" : "builtin-cad");
 
   function syncIndexRegistry() {
     const imp = (what, mod) => ["import", what, "from", `'${mod}';`].join(" ");
@@ -704,6 +747,7 @@ export function useMachine(): MachineDef { return machineById(useStudio((s) => s
   }
 
   async function ensureRunning() {
+    if (!hasExternalStudio()) return "builtin://inkwork-cad";
     if (baseUrl && viteProc && viteProc.exitCode === null) return baseUrl;
     if (bootPromise) return bootPromise;
     bootPromise = (async () => {
@@ -751,6 +795,15 @@ export function useMachine(): MachineDef { return machineById(useStudio((s) => s
   }
 
   function installMachine(compiled) {
+    if (compiled?.machineId) {
+      compiledCache.delete(compiled.machineId);
+      compiledCache.set(compiled.machineId, compiled);
+      while (compiledCache.size > 32) {
+        const oldest = compiledCache.keys().next().value;
+        compiledCache.delete(oldest);
+      }
+    }
+    if (!hasExternalStudio() || !existsSync(path.join(studioDir, "src/machines"))) return;
     const dir = path.join(studioDir, "src/machines", compiled.machineId);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
@@ -767,6 +820,19 @@ export function useMachine(): MachineDef { return machineById(useStudio((s) => s
   }
 
   async function captureViews({ machineId, view, theme }) {
+    const compiled = compiledCache.get(machineId);
+    if (!hasExternalStudio()) {
+      return renderInkworkSvgViews({ compiled, view, theme });
+    }
+    try {
+      return await captureWebglViews({ machineId, view, theme });
+    } catch (err) {
+      if (compiled) return renderInkworkSvgViews({ compiled, view, theme });
+      throw err;
+    }
+  }
+
+  async function captureWebglViews({ machineId, view, theme }) {
     const chrome = CHROME_CANDIDATES.find(p => existsSync(p));
     if (!chrome) throw new Error("未检测到 Chromium / Chrome 浏览器，无法执行 WebGL 工程制图渲染");
     const url = await ensureRunning();
@@ -948,36 +1014,49 @@ export function useMachine(): MachineDef { return machineById(useStudio((s) => s
   }
 
   process.once("exit", close);
-  return { ensureRunning, installMachine, captureViews, close };
+  return { mode, ensureRunning, installMachine, captureViews, close };
 }
 
 async function askLLMJson(env, { system, user }) {
-  if (env.llm?.json) return env.llm.json({ system, user, timeoutMs: 90_000 });
+  if (env.llm?.json) return env.llm.json({ system, user, timeoutMs: 45_000, maxTokens: 4096 });
   const key = env.LLM_API_KEY;
   if (!key) throw new Error("未配置大模型密钥（LLM_API_KEY），无法根据提示词生成自定义三维机械装配体");
   const base = String(env.LLM_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
   const url = base.endsWith("/chat/completions") ? base : `${base}/chat/completions`;
   const model = env.LLM_MODEL || "deepseek-flash";
-  const res = await fetch(url, {
+  const isDeepSeek = /deepseek/i.test(url) || /deepseek/i.test(model);
+  const post = withThinking => fetch(url, {
     method: "POST",
-    signal: AbortSignal.timeout(90_000),
+    signal: AbortSignal.timeout(45_000),
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify({
       model,
       temperature: 0.1,
+      max_tokens: 4096,
       response_format: { type: "json_object" },
+      ...(withThinking ? { thinking: { type: "disabled" } } : {}),
       messages: [{ role: "system", content: system }, { role: "user", content: user }],
     }),
   });
+  let res = await post(isDeepSeek);
+  if (res.status === 400 && isDeepSeek) res = await post(false);
   if (!res.ok) throw new Error(`大模型调用失败（HTTP ${res.status}）`);
   const data = await res.json();
   const text = data.choices?.[0]?.message?.content ?? "";
-  return JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+  const cleaned = String(text).trim().replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch (err) {
+    const first = cleaned.indexOf("{");
+    const last = cleaned.lastIndexOf("}");
+    if (first >= 0 && last > first) return JSON.parse(cleaned.slice(first, last + 1));
+    throw err;
+  }
 }
 
 export function createInkworkProvider(env = {}) {
   const stateDir = env.inkworkStateDir || path.join(tmpdir(), "agentland-inkwork");
-  const studio = env.inkworkRenderer ?? createInkworkStudio({ stateDir });
+  const studio = env.inkworkRenderer ?? createInkworkStudio({ stateDir, env });
   let counter = 0;
 
   return async function inkwork(input, { orderId = null } = {}) {
@@ -994,7 +1073,19 @@ export function createInkworkProvider(env = {}) {
     if (builtin) {
       await studio.ensureRunning();
       machineId = builtin.id;
-      meta = builtin.meta;
+      if (studio.mode?.() === "builtin-cad") {
+        const compiled = compileAssemblySpec(builtin.spec, builtin.id);
+        studio.installMachine(compiled);
+        meta = compiled;
+        const dataBuf = Buffer.from(compiled.dataTs, "utf8");
+        const indexBuf = Buffer.from(compiled.indexTsx, "utf8");
+        codeArtifacts.push(
+          { name: `${machineId}-data.ts`, mime: "text/typescript", bytes: dataBuf.length, text: compiled.dataTs },
+          { name: `${machineId}-index.tsx`, mime: "text/tsx", bytes: indexBuf.length, text: compiled.indexTsx },
+        );
+      } else {
+        meta = builtin.meta;
+      }
     } else {
       const rawSpec = await askLLMJson(env, {
         system: SYSTEM_PROMPT,
@@ -1018,8 +1109,9 @@ export function createInkworkProvider(env = {}) {
     if (!shots.length) throw new Error("Inkwork 渲染未产出图纸 / Inkwork renderer produced no images");
 
     const imageArtifacts = shots.map(s => {
+      const mime = s.mime || "image/png";
       const bytes = Buffer.from(s.base64, "base64").length;
-      return { name: s.name, label: s.label, mime: "image/png", bytes, base64: s.base64 };
+      return { name: s.name, label: s.label, mime, bytes, base64: s.base64 };
     });
 
     const text = formatEngineeringReport(meta, view, theme);
