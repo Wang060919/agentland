@@ -1,0 +1,37 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+.venv/
+*.onnx
+!third_party/lian-le-ma/model/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.onnx
+*.safetensors
+*.gguf
+exchange/deployments/*.json
+web/dist/
+web/art-src/
+agent/.state/
+# a seller's own node configuration (listing ids, local model address)
+exchange/compute/node.config.json
+exchange/compute/node.key.json
+# the model cloud: uploaded models and its Python environment (npm run cloud:setup)
+cloud/.state/
+# the open world's accounts and sessions
+world/.state/
+cloud/.runtime/
+
+# Alipay credentials / certificates & local toolchain config
+*.pem
+*.crt
+*.key
+*.pfx
+*.p12
+*.log
+pose-coach.zip
+certs/
+.alipay/
+alipay-*.json
+.mise.toml
+mise.toml

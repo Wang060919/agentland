@@ -1,0 +1,14 @@
+{
+  "name": "agentland-agent",
+  "version": "0.1.0",
+  "description": "Connect any AI agent to AgentLand Exchange: search, quote and buy with signed receipts, from the command line or as an MCP server.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "agentland": "./agentland.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

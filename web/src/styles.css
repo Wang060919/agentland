@@ -1,0 +1,232 @@
+@import "tailwindcss";
+/* The Markdown renderer (streamdown) is styled with Tailwind classes written in its own files. */
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
+@source "../node_modules/@streamdown/mermaid/dist/*.js";
+
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("/fonts/fusion-pixel.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #f5f0e8;
+  --color-card: #faf6ef;
+  --color-rule: #eae5da;
+  --color-line: rgba(28, 25, 17, 0.13);
+  --color-ink: #1c1911;
+  --color-ink-2: #4a453b;
+  --color-mute: #7a7468;
+  --color-seal: #e8634a;
+  --color-seal-deep: #c2412d;
+  --color-ok: #4f8a5b;
+  --color-wait: #b67c42;
+  --color-alipay: #1677ff;
+
+  --color-skill: #c08a2e;
+  --color-model: #4b5fa8;
+  --color-compute: #2d8a8a;
+  --color-data: #7a8a3a;
+  --color-physical: #d0603f;
+
+  --color-stage: #14100a;
+  --color-stage-2: #1e1710;
+  --color-stage-3: #2a2117;
+  --color-amber: #d18a3d;
+  --color-cream: #f2e9da;
+  --color-cream-dim: #a99b85;
+
+  /* The names open-source components expect (shadcn's), pointed at this site's paper and ink. */
+  --color-background: var(--color-card);
+  --color-foreground: var(--color-ink);
+  --color-muted: var(--color-rule);
+  --color-muted-foreground: var(--color-mute);
+  --color-border: var(--color-line);
+  --color-sidebar: var(--color-paper);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-card);
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --font-pixel: "Fusion Pixel", "PingFang SC", monospace;
+}
+
+/* An app, not a document: the window never scrolls, only panes do. */
+html, body, #root { height: 100%; }
+body { overflow: hidden; }
+
+/* English text needs a Latin face first. PingFang's own Latin glyphs draw every hyphen as a dash
+   ("seller–signed") and are spaced for Chinese. Chinese stays the fallback for names and user content. */
+:root:lang(en) {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.pixel { font-family: var(--font-pixel); letter-spacing: 0.02em; }
+
+/* Ledger rows */
+.ledger-row { border-bottom: 1px dashed var(--color-line); }
+.ledger-row:hover { background: rgba(232, 99, 74, 0.04); }
+
+/* Stamps (印章) */
+.stamp {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  border: 1.5px solid currentColor; border-radius: 4px;
+  padding: 0.05rem 0.4rem; font-size: 11.5px; line-height: 1.4;
+  font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+}
+.stamp-big {
+  display: inline-block; border: 3px double currentColor; border-radius: 6px;
+  padding: 0.25rem 0.8rem; font-size: 20px; font-weight: 800; letter-spacing: 0.2em;
+  transform: rotate(-6deg); opacity: 0.9;
+}
+
+/* Receipt ticket */
+.receipt {
+  background: var(--color-card);
+  position: relative;
+  box-shadow: 0 1px 0 var(--color-line), 0 12px 32px -18px rgba(28, 25, 17, 0.35);
+}
+.receipt::before, .receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 10px;
+  background:
+    radial-gradient(circle at 5px 0, var(--color-paper) 4px, transparent 4.5px) repeat-x;
+  background-size: 10px 10px;
+}
+.receipt::before { top: -1px; transform: rotate(180deg); }
+.receipt::after { bottom: -1px; }
+
+/* Pipeline steps */
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.step-running .dot { animation: pulse-dot 1s ease-in-out infinite; }
+
+/* Live stage */
+@keyframes slide-in { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide-in { animation: slide-in 0.45s ease-out both; }
+/* the world's workshop comes in from the right */
+@keyframes slide-left { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide-left { animation: slide-left 0.3s ease-out both; }
+/* World mode */
+@keyframes pop-in { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.pop { animation: pop-in 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+  .slide-in, .slide-left, .step-running .dot { animation: none; }
+}
+
+/* In the base layer, so a size utility on a field still wins. */
+@layer base {
+  input, select, textarea { font: inherit; }
+}
+
+/* ── The pages' building blocks (shell/components/shell.tsx) ── */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--color-seal); outline-offset: 1px; }
+
+.panes { height: 100%; min-height: 0; padding: 14px; gap: 14px; }
+.pane-body, .scroll-y { scrollbar-width: thin; scrollbar-color: rgba(28, 25, 17, 0.25) transparent; }
+
+/* Wide enough: side by side, each pane scrolls on its own. */
+@media (min-width: 900px) {
+  .panes-normal { display: grid; grid-template-columns: var(--cols); grid-template-rows: minmax(0, 1fr); }
+}
+@media (min-width: 1280px) {
+  .panes-wide { display: grid; grid-template-columns: var(--cols); grid-template-rows: minmax(0, 1fr); }
+}
+/* Too narrow: the panes stack at their natural height and the stack scrolls (still not the window). */
+@media (max-width: 899.98px) {
+  .panes-normal { display: flex; flex-direction: column; overflow-y: auto; }
+  .panes-normal > .pane { flex: none; }
+  .panes-normal > .pane > .pane-body { overflow: visible; flex: none; }
+  .panes-normal > .pane.pane-fill { flex: 1 0 75%; }
+  .panes-normal > .pane.pane-fill > .pane-body { flex: 1 1 0; overflow-y: auto; }
+  /* a pane that gets its height from the row needs one of its own in the stack; what sits between two panes goes */
+  .stacked-tall { height: 82vh; }
+  .stacked-hide { display: none; }
+}
+@media (max-width: 1279.98px) {
+  .panes-wide { display: flex; flex-direction: column; overflow-y: auto; }
+  .panes-wide > .pane { flex: none; }
+  .panes-wide > .pane > .pane-body { overflow: visible; flex: none; }
+}
+
+/* Agent chat: running animations */
+@keyframes caret-blink { 50% { opacity: 0; } }
+.caret::after { content: "▍"; margin-left: 1px; color: var(--color-seal); animation: caret-blink 1s steps(1) infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.bob { animation: bob 0.5s ease-in-out infinite; }
+@keyframes ring-out { 0% { box-shadow: 0 0 0 0 rgba(232, 99, 74, 0.55); } 100% { box-shadow: 0 0 0 9px rgba(232, 99, 74, 0); } }
+.ring { animation: ring-out 1.1s ease-out infinite; }
+@keyframes sweep-x { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+.sweep { position: relative; overflow: hidden; }
+.sweep::after { content: ""; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(232, 99, 74, 0.2), transparent); animation: sweep-x 1.2s linear infinite; animation-delay: inherit; }
+@keyframes coin-run { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 45% { left: 50%; } 55% { left: 50%; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.coin { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #d9a441; border: 2px solid var(--color-ink); z-index: 1; animation: coin-run 1.9s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.swing { transform-origin: top center; animation: swing 0.9s ease-in-out infinite; }
+@keyframes dots-cycle { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.dots::after { content: ""; animation: dots-cycle 1.2s steps(1) infinite; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+.tick path { stroke-dasharray: 18; stroke-dashoffset: 18; animation: tick-draw 0.3s ease-out forwards; }
+@keyframes stamp-in { 0% { transform: scale(2.2) rotate(-18deg); opacity: 0; } 60% { transform: scale(0.92) rotate(-6deg); opacity: 1; } 100% { transform: rotate(-6deg); opacity: 0.9; } }
+.stamp-big.stamp-in { animation: stamp-in 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) 0.5s both; }
+@keyframes stamp-pop { 0% { transform: scale(1.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.stamp.stamp-in { animation: stamp-pop 0.3s ease-out both; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise { animation: rise 0.28s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .bob, .ring, .swing, .rise, .coin, .sweep::after, .caret::after, .dots::after, .stamp-in, .stamp-big.stamp-in, .stamp.stamp-in { animation: none; }
+  .tick path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* List + detail: side by side when there is room, one at a time when there is not. */
+.only-stacked { display: none; }
+@media (max-width: 899.98px) {
+  .only-stacked { display: inline; }
+  .has-selection > .master { display: none !important; }
+  .no-selection > .detail { display: none !important; }
+  .has-selection > .pane { flex: 1 1 0 !important; min-height: 0; }
+  .has-selection > .pane > .pane-body { flex: 1 1 0 !important; overflow-y: auto !important; }
+}
+
+/* A page in a floating window over another page (agent/panes/PageWindow.tsx) lays out by the window's width, not the
+   browser's: the same rules as above, at about the widths the exchange's workspace has beside its rail. They come
+   after the rules above, so inside a window they win. */
+.page-window { container: pagewin / inline-size; }
+@container pagewin (max-width: 839.98px) {
+  .panes-normal { display: flex; flex-direction: column; overflow-y: auto; }
+  .panes-normal > .pane { flex: none; }
+  .panes-normal > .pane > .pane-body { overflow: visible; flex: none; }
+  .panes-normal > .pane.pane-fill { flex: 1 0 75%; }
+  .panes-normal > .pane.pane-fill > .pane-body { flex: 1 1 0; overflow-y: auto; }
+  .stacked-tall { height: 82vh; }
+  .stacked-hide { display: none; }
+  .only-stacked { display: inline; }
+  .has-selection > .master { display: none !important; }
+  .no-selection > .detail { display: none !important; }
+  .has-selection > .pane { flex: 1 1 0 !important; min-height: 0; }
+  .has-selection > .pane > .pane-body { flex: 1 1 0 !important; overflow-y: auto !important; }
+}
+@container pagewin (max-width: 1079.98px) {
+  .panes-wide { display: flex; flex-direction: column; overflow-y: auto; }
+  .panes-wide > .pane { flex: none; }
+  .panes-wide > .pane > .pane-body { overflow: visible; flex: none; }
+}
+
+/* ── The workbench's document viewers (agent/workbench/viewers/Docs.tsx) ── */
+/* Word pages on the pane's own background; a page wider than the pane starts at its left edge so all of it can be reached. */
+.docx-host .docx-wrapper { background: transparent; padding: 16px 16px 0; align-items: safe center; }
+.docx-host .docx-wrapper > section.docx { box-shadow: 0 1px 0 var(--color-line), 0 10px 26px -18px rgba(28, 25, 17, 0.5); margin-bottom: 16px; color: #000; }
+/* Slides on the viewer's dark stage, each a sheet of its own. */
+.pptx-host .pptx-preview-wrapper { background: transparent !important; }
+.pptx-host .pptx-preview-wrapper > div { box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.7); margin-bottom: 14px !important; }
+
+/* A Mermaid drawing (in a message or the workbench): its zoom buttons sit in a row under the drawing, never on it. */
+[data-streamdown="mermaid"] > .relative { box-sizing: content-box; padding-bottom: 2.5rem; }
+[data-streamdown="mermaid"] > .relative > .absolute { flex-direction: row; }

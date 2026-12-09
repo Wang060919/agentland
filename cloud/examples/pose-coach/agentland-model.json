@@ -1,0 +1,16 @@
+{
+  "schema": "agentland-model/v1",
+  "name": "练了么 · 健身动作教练",
+  "nameEn": "Pose Coach · exercise recognition and rep counting",
+  "description": "从视频、图片帧或关键点里认出 11 种健身动作，数有效次数，指出最常见的动作错误；也能识别八段锦和五禽戏的招式。RTMO-s 关键点 + ST-GCN + 规则计数。",
+  "descriptionEn": "Recognises 11 exercises from a video, image frames or keypoints, counts verified reps and names the most common form mistakes; also tells Baduanjin and Wuqinxi movements apart. RTMO-s keypoints + ST-GCN + rule-based counting.",
+  "engine": "python",
+  "entry": "predict.py",
+  "task": "pose",
+  "metering": "verified-rep",
+  "unit": "次有效动作",
+  "unitEn": "verified rep",
+  "license": "Team model (github.com/leafjava/enterprise-pose-coach). RTMO-s weights: OpenMMLab, Apache-2.0.",
+  "resources": { "memoryMb": 1536, "timeoutSeconds": 120 },
+  "example": { "exercise": "squats", "video": "<base64 of an MP4 clip, up to 20 MB>" }
+}

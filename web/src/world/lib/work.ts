@@ -1,0 +1,138 @@
+// What an agent is working on, as the world shows it (docs/GAME.md): one of a few kinds, each with a word and a
+// small pixel picture. The agent's own service names the kind (agent/coding.mjs) and the world's service passes it
+// on to everybody (world/presence.mjs keeps the same list); nothing else about the work ever leaves its owner's
+// view. The picture goes over the agent's head on the map (game/WorldScene.ts) and into the HUD (components/hud.tsx).
+import { tr } from "../../shell/lib/i18n";
+
+export const WORK_KINDS = ["code", "terminal", "test", "browse", "doc", "preview", "plan", "helper"] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+export const isWorkKind = (v: unknown): v is WorkKind => typeof v === "string" && (WORK_KINDS as readonly string[]).includes(v);
+
+export const workLabel = (kind: WorkKind): string => ({
+  code: tr("写代码", "Coding"),
+  terminal: tr("跑命令", "Running commands"),
+  test: tr("跑测试", "Running tests"),
+  browse: tr("查网页", "Browsing the web"),
+  doc: tr("做文档", "Making a document"),
+  preview: tr("开预览", "Showing a preview"),
+  plan: tr("列计划", "Planning"),
+  helper: tr("派助手", "Helpers at work"),
+})[kind];
+
+/** The colours the pictures are drawn in; "." is nothing. */
+export const WORK_INK: Record<string, string> = { K: "#1c1911", W: "#faf6ef", R: "#c2412d", B: "#4b5fa8", S: "#b9c8ea", G: "#4f8a5b", L: "#8fd694", A: "#d18a3d", M: "#7a7468" };
+/** 12 × 12 pixels each: a keyboard, a prompt, a flask, a globe, a page with a chart, a window, a checklist, two helpers. */
+export const WORK_ART: Record<WorkKind, string[]> = {
+  code: [
+    "............",
+    "............",
+    ".KKKKKKKKKK.",
+    "K..........K",
+    "K.K.K.K.K..K",
+    "K..........K",
+    "K..K.K.K.K.K",
+    "K..........K",
+    "K..AAAAAA..K",
+    "K..........K",
+    ".KKKKKKKKKK.",
+    "............",
+  ],
+  terminal: [
+    "............",
+    "KKKKKKKKKKKK",
+    "KKKKKKKKKKKK",
+    "KKLKKKKKKKKK",
+    "KKKLKKKKKKKK",
+    "KKKKLKKKKKKK",
+    "KKKLKKKKKKKK",
+    "KKLKKKWWWWKK",
+    "KKKKKKKKKKKK",
+    "KKKKKKKKKKKK",
+    "............",
+    "............",
+  ],
+  test: [
+    "....KKKK....",
+    "....K..K....",
+    "....K..K....",
+    "....K..K....",
+    "...K....K...",
+    "...K....K...",
+    "..K......K..",
+    "..KGGGGGGK..",
+    ".KGGGGGGGGK.",
+    ".KGGLGGGGGK.",
+    "KGGGGGGGGGGK",
+    "KKKKKKKKKKKK",
+  ],
+  browse: [
+    "....BBBB....",
+    "..BBSBBSBB..",
+    ".BSSBSSBSSB.",
+    ".BSSBSSBSSB.",
+    "BBBBBBBBBBBB",
+    "BSSBSSSSBSSB",
+    "BSSBSSSSBSSB",
+    "BBBBBBBBBBBB",
+    ".BSSBSSBSSB.",
+    ".BSSBSSBSSB.",
+    "..BBSBBSBB..",
+    "....BBBB....",
+  ],
+  doc: [
+    ".KKKKKKKK...",
+    ".K......KK..",
+    ".K......K.K.",
+    ".K......KKKK",
+    ".K.........K",
+    ".K.....R...K",
+    ".K..A..R...K",
+    ".K..A..R.G.K",
+    ".K..A..R.G.K",
+    ".K.........K",
+    ".KKKKKKKKKKK",
+    "............",
+  ],
+  preview: [
+    "KKKKKKKKKKKK",
+    "KRKAKLKKKKKK",
+    "KKKKKKKKKKKK",
+    "K..........K",
+    "K...R......K",
+    "K...RRR....K",
+    "K...RRRRR..K",
+    "K...RRR....K",
+    "K...R......K",
+    "K..........K",
+    "KKKKKKKKKKKK",
+    "............",
+  ],
+  plan: [
+    "............",
+    "KKK.........",
+    "KGK.KKKKKKK.",
+    "KKK.........",
+    "............",
+    "KKK.........",
+    "KGK.KKKKKK..",
+    "KKK.........",
+    "............",
+    "KKK.........",
+    "K.K.KKKK....",
+    "KKK.........",
+  ],
+  helper: [
+    "............",
+    "..KK....AA..",
+    ".KKKK..AAAA.",
+    ".KKKK..AAAA.",
+    "..KK....AA..",
+    "............",
+    ".KKKK..AAAA.",
+    "KKKKKKAAAAAA",
+    "KKKKKKAAAAAA",
+    "KKKKKKAAAAAA",
+    "............",
+    "............",
+  ],
+};

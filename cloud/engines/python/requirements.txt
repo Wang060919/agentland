@@ -1,0 +1,7 @@
+# The fixed environment a model package's predict.py runs in (cloud/engines/python.mjs).
+# A package cannot install anything: what it needs has to be here. No network inside the sandbox.
+numpy>=2.0,<3
+onnxruntime>=1.20,<2
+opencv-python-headless>=4.10,<5
+rtmlib==0.0.15
+torch>=2.5,<3

@@ -1,0 +1,572 @@
+{
+ "shop_skill_1": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 337
+ },
+ "shop_skill_2": {
+  "kind": "sprite",
+  "w": 447,
+  "h": 448
+ },
+ "shop_skill_3": {
+  "kind": "sprite",
+  "w": 468,
+  "h": 512
+ },
+ "shop_model_1": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 349
+ },
+ "shop_model_2": {
+  "kind": "sprite",
+  "w": 358,
+  "h": 448
+ },
+ "shop_model_3": {
+  "kind": "sprite",
+  "w": 383,
+  "h": 512
+ },
+ "shop_compute_1": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 368
+ },
+ "shop_compute_2": {
+  "kind": "sprite",
+  "w": 408,
+  "h": 448
+ },
+ "shop_compute_3": {
+  "kind": "sprite",
+  "w": 479,
+  "h": 512
+ },
+ "shop_data_1": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 349
+ },
+ "shop_data_2": {
+  "kind": "sprite",
+  "w": 448,
+  "h": 432
+ },
+ "shop_data_3": {
+  "kind": "sprite",
+  "w": 511,
+  "h": 512
+ },
+ "shop_physical_1": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 331
+ },
+ "shop_physical_2": {
+  "kind": "sprite",
+  "w": 448,
+  "h": 433
+ },
+ "shop_physical_3": {
+  "kind": "sprite",
+  "w": 512,
+  "h": 462
+ },
+ "stall_1": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 264
+ },
+ "stall_2": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 279
+ },
+ "stall_3": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 270
+ },
+ "home_1": {
+  "kind": "sprite",
+  "w": 320,
+  "h": 283
+ },
+ "home_2": {
+  "kind": "sprite",
+  "w": 320,
+  "h": 286
+ },
+ "home_3": {
+  "kind": "sprite",
+  "w": 320,
+  "h": 317
+ },
+ "home_4": {
+  "kind": "sprite",
+  "w": 320,
+  "h": 286
+ },
+ "vault": {
+  "kind": "sprite",
+  "w": 616,
+  "h": 640
+ },
+ "board": {
+  "kind": "sprite",
+  "w": 352,
+  "h": 305
+ },
+ "lookout": {
+  "kind": "sprite",
+  "w": 174,
+  "h": 400
+ },
+ "inn": {
+  "kind": "sprite",
+  "w": 438,
+  "h": 480
+ },
+ "office": {
+  "kind": "sprite",
+  "w": 424,
+  "h": 448
+ },
+ "fountain": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 354
+ },
+ "flag": {
+  "kind": "sprite",
+  "w": 96,
+  "h": 160
+ },
+ "sign_sale": {
+  "kind": "sprite",
+  "w": 123,
+  "h": 144
+ },
+ "fence": {
+  "kind": "sprite",
+  "w": 192,
+  "h": 87
+ },
+ "crate": {
+  "kind": "sprite",
+  "w": 192,
+  "h": 167
+ },
+ "lamp": {
+  "kind": "sprite",
+  "w": 60,
+  "h": 224
+ },
+ "bench": {
+  "kind": "sprite",
+  "w": 160,
+  "h": 108
+ },
+ "well": {
+  "kind": "sprite",
+  "w": 229,
+  "h": 256
+ },
+ "signpost": {
+  "kind": "sprite",
+  "w": 143,
+  "h": 192
+ },
+ "tree_oak": {
+  "kind": "sprite",
+  "w": 377,
+  "h": 384
+ },
+ "tree_pine": {
+  "kind": "sprite",
+  "w": 235,
+  "h": 384
+ },
+ "tree_cherry": {
+  "kind": "sprite",
+  "w": 374,
+  "h": 384
+ },
+ "tree_autumn": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 382
+ },
+ "tree_birch": {
+  "kind": "sprite",
+  "w": 257,
+  "h": 384
+ },
+ "bush_1": {
+  "kind": "sprite",
+  "w": 176,
+  "h": 165
+ },
+ "bush_2": {
+  "kind": "sprite",
+  "w": 172,
+  "h": 176
+ },
+ "flowers_1": {
+  "kind": "sprite",
+  "w": 160,
+  "h": 151
+ },
+ "flowers_2": {
+  "kind": "sprite",
+  "w": 160,
+  "h": 159
+ },
+ "rock_1": {
+  "kind": "sprite",
+  "w": 192,
+  "h": 168
+ },
+ "rock_2": {
+  "kind": "sprite",
+  "w": 160,
+  "h": 124
+ },
+ "stump": {
+  "kind": "sprite",
+  "w": 144,
+  "h": 116
+ },
+ "mushrooms": {
+  "kind": "sprite",
+  "w": 128,
+  "h": 126
+ },
+ "pond": {
+  "kind": "sprite",
+  "w": 448,
+  "h": 378
+ },
+ "haystack": {
+  "kind": "sprite",
+  "w": 205,
+  "h": 208
+ },
+ "windmill": {
+  "kind": "sprite",
+  "w": 388,
+  "h": 512
+ },
+ "lighthouse": {
+  "kind": "sprite",
+  "w": 243,
+  "h": 512
+ },
+ "ruins": {
+  "kind": "sprite",
+  "w": 480,
+  "h": 400
+ },
+ "giant_tree": {
+  "kind": "sprite",
+  "w": 576,
+  "h": 568
+ },
+ "camp": {
+  "kind": "sprite",
+  "w": 380,
+  "h": 384
+ },
+ "obelisk": {
+  "kind": "sprite",
+  "w": 126,
+  "h": 320
+ },
+ "bot_1": {
+  "kind": "sprite",
+  "w": 150,
+  "h": 224
+ },
+ "bot_2": {
+  "kind": "sprite",
+  "w": 155,
+  "h": 224
+ },
+ "bot_3": {
+  "kind": "sprite",
+  "w": 167,
+  "h": 224
+ },
+ "bot_4": {
+  "kind": "sprite",
+  "w": 135,
+  "h": 224
+ },
+ "bot_5": {
+  "kind": "sprite",
+  "w": 191,
+  "h": 224
+ },
+ "bot_6": {
+  "kind": "sprite",
+  "w": 157,
+  "h": 224
+ },
+ "bot_7": {
+  "kind": "sprite",
+  "w": 158,
+  "h": 224
+ },
+ "bot_8": {
+  "kind": "sprite",
+  "w": 160,
+  "h": 224
+ },
+ "auditor": {
+  "kind": "sprite",
+  "w": 162,
+  "h": 224
+ },
+ "dotti": {
+  "kind": "sprite",
+  "w": 256,
+  "h": 196
+ },
+ "hero_1": {
+  "kind": "sprite",
+  "w": 122,
+  "h": 224
+ },
+ "hero_2": {
+  "kind": "sprite",
+  "w": 128,
+  "h": 224
+ },
+ "hero_3": {
+  "kind": "sprite",
+  "w": 128,
+  "h": 224
+ },
+ "hero_4": {
+  "kind": "sprite",
+  "w": 144,
+  "h": 224
+ },
+ "hero_5": {
+  "kind": "sprite",
+  "w": 129,
+  "h": 224
+ },
+ "hero_6": {
+  "kind": "sprite",
+  "w": 108,
+  "h": 224
+ },
+ "hero_7": {
+  "kind": "sprite",
+  "w": 109,
+  "h": 224
+ },
+ "hero_8": {
+  "kind": "sprite",
+  "w": 114,
+  "h": 224
+ },
+ "grass": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "forest": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "meadow": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "cobble": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "paving": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "dirt": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "water": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "sand": {
+  "kind": "texture",
+  "w": 512,
+  "h": 512
+ },
+ "o_vault": {
+  "kind": "sprite",
+  "w": 512,
+  "h": 410
+ },
+ "o_board": {
+  "kind": "sprite",
+  "w": 314,
+  "h": 320
+ },
+ "o_audit": {
+  "kind": "sprite",
+  "w": 320,
+  "h": 255
+ },
+ "o_lounge": {
+  "kind": "sprite",
+  "w": 448,
+  "h": 275
+ },
+ "o_leasing": {
+  "kind": "sprite",
+  "w": 384,
+  "h": 363
+ },
+ "o_booth_skill": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 267
+ },
+ "o_booth_model": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 239
+ },
+ "o_booth_compute": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 270
+ },
+ "o_booth_data": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 216
+ },
+ "o_booth_physical": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 272
+ },
+ "o_booth_skill_2": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 271
+ },
+ "o_booth_skill_3": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 237
+ },
+ "o_skill_skill-forge": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 283
+ },
+ "o_skill_heytea-poster": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 286
+ },
+ "o_skill_mood-poem": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 256
+ },
+ "o_skill_inkwork-drawing": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 235
+ },
+ "o_skill_fitness-supervision-v1": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 174
+ },
+ "o_skill_english-learning-v1": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 226
+ },
+ "o_skill_resume-checkup": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 219
+ },
+ "o_skill_echo": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 286
+ },
+ "o_skill_agent-meeting-notes-to-action-list-f7a9c2": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 219
+ },
+ "o_desk_1": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 257
+ },
+ "o_desk_2": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 221
+ },
+ "o_desk_3": {
+  "kind": "sprite",
+  "w": 288,
+  "h": 223
+ },
+ "o_plant_1": {
+  "kind": "sprite",
+  "w": 161,
+  "h": 192
+ },
+ "o_plant_2": {
+  "kind": "sprite",
+  "w": 156,
+  "h": 192
+ },
+ "o_sofa": {
+  "kind": "sprite",
+  "w": 224,
+  "h": 145
+ },
+ "o_bookshelf": {
+  "kind": "sprite",
+  "w": 256,
+  "h": 241
+ },
+ "o_cooler": {
+  "kind": "sprite",
+  "w": 63,
+  "h": 160
+ },
+ "o_meeting": {
+  "kind": "sprite",
+  "w": 352,
+  "h": 311
+ },
+ "cover": {
+  "kind": "cover",
+  "w": 1536,
+  "h": 1024
+ }
+}

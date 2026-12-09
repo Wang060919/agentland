@@ -1,0 +1,12 @@
+{
+  "note": "What `npm run cloud:pack -- --example pose-coach --source third_party/lian-le-ma` copies. The checkout lives in this repo.",
+  "copy": {
+    "src/__init__.py": "src/__init__.py",
+    "src/model.py": "src/model.py",
+    "src/fitness_infer.py": "src/fitness_infer.py",
+    "src/live_coach.py": "src/live_coach.py",
+    "model/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.onnx": "weights/rtmo-s.onnx",
+    "model/mmfit_pose11cls_stride48_best.pth": "weights/stgcn-mmfit11.pth",
+    "model/best_model_7_exchange_val_and_test.pth": "weights/stgcn-baduanjin15.pth"
+  }
+}

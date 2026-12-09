@@ -1,0 +1,6 @@
+{
+  "name": "agentland",
+  "displayName": "AgentLand",
+  "description": "Search, quote and buy skills, models, compute and physical AI on AgentLand. The goods stay on the server; you get the result and a signed receipt.",
+  "version": "0.1.0"
+}

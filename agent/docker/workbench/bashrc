@@ -1,0 +1,5 @@
+# The owner's own shell in the agent's computer (term.py).
+PS1='\[\e[1;32m\]computer\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
+alias ll='ls -alF --color=auto' ls='ls --color=auto' grep='grep --color=auto'
+export HISTFILE=/home/agent/.bash_history
+cd /work 2>/dev/null || true

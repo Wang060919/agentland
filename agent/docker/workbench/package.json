@@ -1,0 +1,9 @@
+{
+  "name": "agentland-workbench",
+  "private": true,
+  "description": "What runs inside the agent's computer: the browser's driver. Versions are pinned: agent/browser.mjs mirrors this server's tools.",
+  "type": "module",
+  "dependencies": {
+    "@playwright/mcp": "0.0.86"
+  }
+}

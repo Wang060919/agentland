@@ -1,0 +1,43 @@
+{
+  "name": "agentland",
+  "private": true,
+  "type": "module",
+  "description": "AgentLand × Alipay PAYATHON 2026 — Autonomous Verifiable AI Agent Capability Marketplace",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test exchange/ledger/*.test.mjs exchange/alipay/alipay.test.mjs exchange/gateway/*.test.mjs exchange/trust/*.test.mjs exchange/providers/*.test.mjs exchange/compute/*.test.mjs agent/*.test.mjs agent/sdk/*.test.mjs cloud/*.test.mjs world/*.test.mjs stack/*.test.mjs web/src/shell/lib/*.test.mjs web/src/world/lib/*.test.mjs web/src/world/game/*.test.mjs",
+    "test:exchange": "node --test exchange/ledger/*.test.mjs exchange/alipay/alipay.test.mjs exchange/gateway/*.test.mjs exchange/trust/*.test.mjs exchange/providers/*.test.mjs exchange/compute/*.test.mjs",
+    "test:agent": "node --test agent/*.test.mjs agent/sdk/*.test.mjs",
+    "test:web": "node --test web/src/shell/lib/*.test.mjs web/src/world/lib/*.test.mjs web/src/world/game/*.test.mjs && npm --prefix web run build",
+    "smoke:compute": "node stack/smoke/smoke-compute.mjs",
+    "smoke:plan": "node stack/smoke/smoke-plan.mjs",
+    "smoke:v2": "node stack/smoke/smoke-v2.mjs",
+    "smoke:skill": "node stack/smoke/smoke-skill.mjs",
+    "smoke:cloud": "node stack/smoke/smoke-cloud.mjs",
+    "gateway": "node stack/gateway.mjs",
+    "local": "node stack/local.mjs",
+    "agent:client": "node agent/sdk/agentland.mjs",
+    "compute:list": "node exchange/compute/list-node.mjs",
+    "compute:node": "node exchange/compute/worker.mjs",
+    "compute:images": "node exchange/compute/docker/build.mjs",
+    "world": "node world/server.mjs",
+    "test:world": "node --test world/*.test.mjs",
+    "cloud": "node cloud/server.mjs",
+    "cloud:setup": "node cloud/setup.mjs",
+    "cloud:pack": "node cloud/pack.mjs",
+    "cloud:images": "docker build -t agentland/model-python:1 -f cloud/engines/python/Dockerfile cloud/engines/python",
+    "agent:images": "docker build -t agentland/workspace-python:1 --build-arg APT_MIRROR=${APT_MIRROR:-deb.debian.org} --build-arg PIP_INDEX_URL=${PIP_INDEX_URL:-https://pypi.org/simple} -f agent/docker/workspace-python.Dockerfile agent/docker && docker build -t agentland/workbench:1 --build-arg APT_MIRROR=${APT_MIRROR:-deb.debian.org} --build-arg PIP_INDEX_URL=${PIP_INDEX_URL:-https://pypi.org/simple} --build-arg NPM_REGISTRY=${NPM_REGISTRY:-https://registry.npmjs.org} -f agent/docker/workbench.Dockerfile agent/docker",
+    "test:cloud": "node --test cloud/*.test.mjs",
+    "alipay:check": "node scripts/check-alipay.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.332",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/curves": "^1.9.1",
+    "@noble/hashes": "^1.8.0",
+    "alipay-sdk": "^4.14.0",
+    "zod": "^4.6.7"
+  }
+}

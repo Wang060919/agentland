@@ -1,0 +1,212 @@
+{
+  "schema": "agentland-listings/v2",
+  "note": "AgentLand 支付宝原生能力目录：全部采用人民币（CNY ¥，alipay.priceFen / stakeFen）定价、担保托管与自动分账退款。",
+  "listings": [
+    {
+      "id": "inkwork-drawing",
+      "name": "Inkwork 机械制图",
+      "assetType": "Skill",
+      "pricingModel": "PerCall",
+      "price": "0.30",
+      "settleAsset": "CNY",
+      "unit": "call",
+      "provider": "inkwork",
+      "access": "hosted",
+      "fingerprintSource": "sha256(inkwork skill package)",
+      "description": "爆炸图、剖面图、第一角三视图等线稿机械制图。连接物理世界叙事。",
+      "local": {
+        "priceUnits": 300000
+      },
+      "alipay": {
+        "priceFen": 30,
+        "stakeFen": 1000
+      },
+      "nameEn": "Inkwork Mechanical Drawing",
+      "descriptionEn": "Line-art mechanical drawings: exploded views, sections, first-angle three-view drawings. Bridges to the physical world."
+    },
+    {
+      "id": "resume-checkup",
+      "name": "简历体检 Agent",
+      "nameEn": "Resume Check-up Agent",
+      "description": "把简历交给它：它用卖家的评分脚本和口径打分，交付一份可以照着改的体检报告（得分表、改前改后、投递清单）。技能包只在云端运行。",
+      "descriptionEn": "Hand it a resume: it scores it with the seller's script and rubric and delivers a report you can act on (score table, before/after rewrites, checklist). The skill pack only runs server-side.",
+      "assetType": "Skill",
+      "pricingModel": "PerCall",
+      "price": "0.05",
+      "settleAsset": "CNY",
+      "unit": "step",
+      "provider": "custom",
+      "access": "hosted",
+      "pack": "resume-check",
+      "stepBudget": 8,
+      "local": {
+        "priceUnits": 50000
+      },
+      "alipay": {
+        "priceFen": 5,
+        "stakeFen": 1000
+      }
+    },
+    {
+      "id": "wordlink-inference",
+      "name": "WordLink 1.5B Inference",
+      "assetType": "Model",
+      "pricingModel": "PerCall",
+      "price": "0.10",
+      "settleAsset": "CNY",
+      "unit": "call",
+      "provider": "wordlink",
+      "access": "hosted",
+      "fingerprintSource": "sha256(WordLink 1.5B weights)",
+      "canary": true,
+      "description": "团队自训 1.5B 词汇模型（SFT + DPO）按次推理。金丝雀抽查的主要对象。",
+      "local": {
+        "priceUnits": 100000,
+        "fingerprintLabel": "wordlink-1.5b-weights-v1"
+      },
+      "alipay": {
+        "priceFen": 10,
+        "stakeFen": 1000
+      },
+      "nameEn": "WordLink 1.5B Inference",
+      "descriptionEn": "Per-call inference from the team's own fine-tuned 1.5B vocabulary model (SFT + DPO). Main target of canary checks."
+    },
+    {
+      "id": "wordlink-weights-license",
+      "name": "WordLink 1.5B Weights License",
+      "assetType": "Model",
+      "pricingModel": "License",
+      "price": "0.50",
+      "settleAsset": "CNY",
+      "unit": "license",
+      "provider": "wordlink-license",
+      "access": "hosted",
+      "fingerprintSource": "sha256(WordLink 1.5B weights)",
+      "description": "买断后交付加密下载链接；下载文件哈希必须等于已登记的能力指纹 fingerprint。",
+      "local": {
+        "priceUnits": 500000,
+        "fingerprintLabel": "wordlink-1.5b-weights-v1"
+      },
+      "alipay": {
+        "priceFen": 50,
+        "stakeFen": 1000
+      },
+      "nameEn": "WordLink 1.5B Weights License",
+      "descriptionEn": "One-time purchase delivers an encrypted download link; the file hash must equal the committed fingerprint."
+    },
+    {
+      "id": "pose-session",
+      "name": "RTMPose 姿态识别（按分钟畅练）",
+      "assetType": "Physical",
+      "pricingModel": "PerMinute",
+      "price": "0.05",
+      "settleAsset": "CNY",
+      "unit": "minute",
+      "provider": "rtmpose",
+      "access": "byo-endpoint",
+      "fingerprintSource": "sha256(rtmo-s ONNX) = d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8",
+      "description": "¥0.05/分钟（15 分钟仅 ¥0.75）：开启摄像头实时渲染 17 关键点骨骼与语音纠错，课内全动作不限次数畅练，按实际分钟结算、未用分钟自动退回。",
+      "local": {
+        "priceUnits": 50000,
+        "delivery": "Async"
+      },
+      "alipay": {
+        "priceFen": 5,
+        "stakeFen": 1000
+      },
+      "nameEn": "RTMPose Live Pose Coach (unlimited reps by the minute)",
+      "descriptionEn": "¥0.05/min (15 min for ¥0.75): live 17-keypoint skeleton HUD and voice coaching with unlimited reps across all exercises; pay only for minutes used."
+    },
+    {
+      "id": "gpu-minute",
+      "name": "GPU 分钟（SICI 参考价）",
+      "assetType": "Compute",
+      "pricingModel": "PerMinute",
+      "price": "0.20",
+      "pricingRef": {
+        "index": "SICI",
+        "multiplier": 1.0,
+        "note": "上架价 = SICI 参考价换算到分钟 × 系数；优先使用当前可用参考源价格"
+      },
+      "settleAsset": "CNY",
+      "unit": "minute",
+      "provider": "gpu-node",
+      "access": "byo-endpoint",
+      "fingerprintSource": "sha256(节点规格声明 JSON)",
+      "description": "按分钟租用的 GPU 节点，带履约保证金，签名用量报告计量。",
+      "local": {
+        "priceUnits": 200000,
+        "delivery": "Async"
+      },
+      "alipay": {
+        "priceFen": 20,
+        "stakeFen": 1000
+      },
+      "nameEn": "GPU Minutes (SICI-referenced)",
+      "descriptionEn": "GPU node rented by the minute, with a security deposit and signed usage reports."
+    },
+    {
+      "id": "chronicle-data",
+      "name": "共享编年史数据片段",
+      "assetType": "Data",
+      "pricingModel": "PerCall",
+      "price": "0.10",
+      "settleAsset": "CNY",
+      "unit": "query",
+      "provider": "chronicle",
+      "access": "hosted",
+      "fingerprintSource": "sha256(数据集快照)",
+      "description": "Agent 世界里脱敏后的编年史数据，按查询收费。",
+      "local": {
+        "priceUnits": 100000
+      },
+      "alipay": {
+        "priceFen": 10,
+        "stakeFen": 1000
+      },
+      "nameEn": "Shared Chronicle Data",
+      "descriptionEn": "De-identified chronicle data from the agent world, charged per query."
+    },
+    {
+      "id": "fake-wordlink",
+      "name": "WordLink 1.5B Inference（冒充者）",
+      "assetType": "Model",
+      "pricingModel": "PerCall",
+      "price": "0.06",
+      "settleAsset": "CNY",
+      "unit": "call",
+      "provider": "fake-wordlink",
+      "access": "byo-endpoint",
+      "demoOnly": true,
+      "fingerprintSource": "声称与 wordlink-inference 相同，实际用更小的模型",
+      "description": "仅用于「抓到作假」演示：价格更低诱使 Agent 选它，金丝雀抽查后被挑战、罚没保证金并触发支付宝原路退款。",
+      "local": {
+        "priceUnits": 60000,
+        "as": "fakeProvider",
+        "fingerprintLabel": "wordlink-1.5b-weights-v1",
+        "stakeUnits": 1000000
+      },
+      "alipay": {
+        "priceFen": 6,
+        "stakeFen": 100
+      },
+      "nameEn": "WordLink 1.5B Inference (impostor)",
+      "descriptionEn": "Demo only for catching fraud: cheaper to lure agents, then caught by canary checks, challenged, slashed, and refunded via Alipay."
+    },
+    {
+      "id": "echo",
+      "name": "Echo（联调用）",
+      "assetType": "Skill",
+      "pricingModel": "PerCall",
+      "price": "0.01",
+      "settleAsset": "CNY",
+      "unit": "call",
+      "provider": "echo",
+      "access": "hosted",
+      "devOnly": true,
+      "description": "原样返回输入，用于网关与托管订单联调。",
+      "nameEn": "Echo (integration)",
+      "descriptionEn": "Returns the input unchanged, for gateway and escrow order testing."
+    }
+  ]
+}
