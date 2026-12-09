@@ -47,20 +47,6 @@ function askedUnits(unit: string | undefined, text: string): number | null {
   } catch { return null; }
 }
 
-/** The pose listing's orders only record a count. The camera session is a separate page, and it needs HTTPS. */
-function PoseCoach() {
-  const href = `https://${location.hostname}/coach`;
-  return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-seal/40 bg-paper px-4 py-3">
-      <div className="min-w-0">
-        <div className="text-[13.5px] font-semibold">{tr("用摄像头做动作", "Use it with your camera")}</div>
-        <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-mute">{tr("订单只把次数记上账，不会打开镜头。到这里选一个动作，允许摄像头，对着做就行。", "An order only records a count. It does not open a camera. Pick an exercise here, allow the camera, and move.")}</p>
-      </div>
-      <a href={href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center rounded-md bg-seal px-3.5 py-2 text-[13.5px] font-semibold text-card hover:bg-seal-deep">{tr("打开摄像头", "Open the camera")}</a>
-    </div>
-  );
-}
-
 function Row({ k, children }: { k: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-dashed border-line py-2.5 text-[13.5px] last:border-0">
@@ -421,8 +407,6 @@ export function ListingDetail({ id, tab, initialListing }: { id: string; tab: Li
       </header>
 
       <div className="pane-body @container min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        {listing.id === "pose-session" && <div className="px-5 pt-4"><PoseCoach /></div>}
-
         {/* what it is */}
         <div className="px-5 pt-4">
           <p className="max-w-3xl text-[14px] leading-relaxed text-ink-2">{ldesc(listing)}</p>
