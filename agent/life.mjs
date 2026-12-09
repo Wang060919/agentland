@@ -368,7 +368,18 @@ export function createLife({ agent, auditorUrl, now = () => Date.now(), tryable 
       s.status = "open";
       persist();
       setActivity("resting", "home", bi("没办成，回家", "That didn't work — heading home"));
-      return { ok: false, error: bi(`没办成：${error.message}`, `Failed: ${error.message}`) };
+      const msg = String(error?.message ?? error);
+      const balMatch = msg.match(/Insufficient(?: RMB)? balance: have ([^,]+), need (.+)/i);
+      if (balMatch) {
+        return {
+          ok: false,
+          error: bi(
+            `没办成：Agent 额度卡可用备付金不足（当前 ${balMatch[1].trim()}，本单需 ${balMatch[2].trim()}），请先为预授权额度卡充值。`,
+            `Failed: Agent pre-auth card balance is too low (have ${balMatch[1].trim()}, need ${balMatch[2].trim()}). Top up the pre-auth card first.`,
+          ),
+        };
+      }
+      return { ok: false, error: bi(`没办成：${msg}`, `Failed: ${msg}`) };
     } finally {
       busy = false;
     }

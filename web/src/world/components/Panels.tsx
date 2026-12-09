@@ -3,6 +3,7 @@
 // this site hosts, its suggestions.
 import { useEffect, useRef, useState } from "react";
 import { pick, tr, type Bi } from "../../shell/lib/i18n";
+import { go as navigate } from "../../shell/lib/hooks";
 import type { Suggestion } from "../../agent/lib/life";
 import { floorRing, plotsForSale, plotsInRing, ringPrice, ringTally } from "../lib/land";
 import { cssColor, heatColor } from "../game/art";
@@ -185,7 +186,20 @@ export function InboxPanel({ town, running, notice, onAnswer }: { town: TownMode
   const name = town.baseName(town.hosted);
   return (
     <>
-      {notice && <div className="rounded-lg border border-seal-deep/40 bg-seal/10 px-3 py-2 text-[12.5px] text-seal-deep">{notice}</div>}
+      {notice && (
+        <div className="rounded-lg border border-seal-deep/40 bg-seal/10 px-3 py-2 text-[12.5px] text-seal-deep">
+          <div>{notice}</div>
+          {/备付金|余额不足|Insufficient/i.test(notice) && (
+            <button
+              type="button"
+              onClick={() => navigate("/agent")}
+              className="mt-1.5 inline-flex items-center rounded-md border border-seal bg-paper px-2.5 py-0.5 text-[12px] font-semibold text-seal-deep hover:bg-seal/15"
+            >
+              {tr("去预授权额度卡充值 →", "Top up pre-auth card →")}
+            </button>
+          )}
+        </div>
+      )}
       {inbox.length === 0 && <p className="py-6 text-center text-[13px] text-mute">{life?.visitor ? tr("建议只有主人能看。先在下面的对话里登录。", "Only the owner can see suggestions. Sign in first, in the chat below.") : life ? tr(`现在没有建议。${name} 逛一圈回家后会带回来。`, `No suggestions right now. ${name} brings them home after a round in town.`) : tr("Agent 服务未连接（本地请运行 npm run local）", "Agent service not connected (locally, run npm run local)")}</p>}
       {inbox.map(s => (
         <div key={s.id} className="rounded-xl border-2 border-ink bg-paper p-3" style={{ borderLeftWidth: 8, borderLeftColor: TONE[s.tone] }}>

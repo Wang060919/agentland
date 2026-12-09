@@ -111,3 +111,40 @@ test("a dismissed suggestion does not come back; a low budget asks the owner to 
   assert.equal(find("renew:"), undefined);
   assert.ok(life.snapshot().history.length >= 5);
 });
+
+test("余额不足时 accept 返回中英双语的 Agent 额度卡可用备付金不足提示", async () => {
+  const poor = await createLocalLedger({
+    listings: [{ id: "wordlink-inference", name: "WordLink", nameEn: "WordLink", assetType: "Model", pricingModel: "PerCall", provider: "wordlink", local: { priceUnits: 300_000, fingerprintLabel: FP } }],
+  });
+  try {
+    const poorChain = createLedgerAdapter(poor.client);
+    const poorSigners = Object.fromEntries([[poor.accounts.provider.address.toLowerCase(), poor.accounts.provider]]);
+    const poorGw = await startServer(createGateway({ listings: poor.listings, chain: poorChain, providers: createProviders({}), signers: poorSigners }), 0);
+    try {
+      const poorAgent = createAgent({
+        wallet: { ledger: poor.client, account: poor.accounts.operator },
+        gatewayUrl: `http://127.0.0.1:${poorGw.address().port}`,
+        buyerAgentId: AGENT_IDS.buyer,
+        llm: null,
+      });
+      const poorLife = createLife({ agent: poorAgent, auditorUrl: null });
+      await poorLife.tick();
+      await poorLife.tick();
+      await poorLife.evaluate();
+      const s = poorLife.snapshot().suggestions.find(x => x.id.startsWith("try:"));
+      assert.ok(s);
+      for (const acct of [poor.accounts.operator, poor.accounts.buyerOwner]) {
+        const bal = await poor.client.balanceOf(acct.address);
+        if (bal > 0n) await poor.client.transfer(acct, poor.accounts.platform.address, bal, "drain");
+      }
+      const res = await poorLife.accept(s.id);
+      assert.equal(res.ok, false);
+      assert.match(res.error.zh, /Agent 额度卡可用备付金不足（当前 ¥0\.00，本单需 ¥0\.30）/);
+      assert.match(res.error.en, /pre-auth card balance is too low \(have ¥0\.00, need ¥0\.30\)/);
+    } finally {
+      poorGw.close();
+    }
+  } finally {
+    await poor.stop();
+  }
+});
